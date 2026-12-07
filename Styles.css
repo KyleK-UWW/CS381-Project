@@ -363,3 +363,20 @@ label {
 #load-error button:hover {
     background-color: #ffe066;
 }
+
+/* Active navigation link */
+nav a[aria-current="page"] {
+    color: #ffcc00;
+    background-color: #333333;
+    border-bottom: 3px solid #ffcc00;
+}
+
+/* Navigation hover effect */
+nav a:hover {
+    color: #ffcc00;
+    background-color: #444444;
+}
+
+nav a {
+    transition: background-color 0.2s, color 0.2s;
+}
