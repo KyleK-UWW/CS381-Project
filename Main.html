@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,20 +23,37 @@
     </header>
 
     <div class="layout">
-    <div class="sidebar" id="sidebar">
-        <aside>
-            <h2>Your stash</h2>
-            <a href="Page_1.html">Legendaries (<span data-total="Legendary">0</span>)</a>
-            <a href="Page_2.html">Uniques (<span data-total="Unique">0</span>)</a>
-            <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
-            <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
-             <p>Your lists are saved in this browser.</p>
-        </aside>
-    </div>
+        <div class="sidebar" id="sidebar">
+            <aside>
+                <h2>Your stash</h2>
+                <a href="Page_1.html">Legendaries (<span data-total="Legendary">0</span>)</a>
+                <a href="Page_2.html">Uniques (<span data-total="Unique">0</span>)</a>
+                <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
+                <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
+                <p>Your lists are saved in this browser.</p>
+            </aside>
+        </div>
 
-    <main id="content">
-        <h1>Home</h1>
-        <p>Your one-stop stash for Borderlands 3 legendary and unique gear. Browse the item lists, then save favorites to your collection or wishlist.</p>
+        <main id="content">
+            
+            <div id="load-error" role="alert" hidden>
+                <h2>Unable to Load Loot Database</h2>
+
+                <p>Something went wrong while loading the equipment data.</p>
+
+                <p id="error-detail"></p>
+
+                <p id="file-hint" hidden>
+                    Try running the website using a local web server
+                    instead of opening the HTML file directly.
+                </p>
+
+                <button onclick="location.reload()">Try Again</button>
+            </div>
+
+            <h1>Home</h1>
+            <p>Your one-stop stash for Borderlands 3 legendary and unique gear. Browse the item lists, then save
+                favorites to your collection or wishlist.</p>
             <div class="inventory-grid">
                 <article class="loot-card legendary">
                     <h3>Legendaries</h3>
@@ -62,8 +80,9 @@
                     <a class="btn" href="Wishlist.html">Open</a>
                 </article>
             </div>
-    </main>
+        </main>
     </div>
     <script src="Scripts.js"></script>
 </body>
+
 </html>

@@ -328,3 +328,38 @@ label {
 .loot-card .quote {
     color: #ff4d4d;
 }
+
+/* Database loading error */
+#load-error {
+    background-color: #261919;
+    border: 2px solid #ff4444;
+    border-left: 6px solid #ff4444;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+#load-error h2 {
+    color: #ff4444;
+    margin-top: 0;
+}
+
+#error-detail {
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    color: #ffaaaa;
+}
+
+#load-error button {
+    background-color: #ffcc00;
+    color: #111111;
+    padding: 10px 20px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#load-error button:hover {
+    background-color: #ffe066;
+}

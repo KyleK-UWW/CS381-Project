@@ -89,6 +89,7 @@
                 name: r.name,
                 brand: r.brand,
                 type: r.type,
+                character: r.character,
                 elements: r.elements ? r.elements.split('|') : [],
                 worldDrop: r.world_drop === 'Yes',
                 dropRate: r.drop_rate,
