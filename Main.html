@@ -12,16 +12,58 @@
     <header>
         <img src="Images/claptrap.jpg" alt="claptrap">
         <nav>
-            <!--fill content later, this will have links-->
+            <h1>Borderlands 3 Loot Collection</h1>
+            <a href="Main.html" aria-current="page">Home</a>
+            <a href="Page_1.html">Legendaries</a>
+            <a href="Page_2.html">Uniques</a>
+            <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
+            <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
         </nav>
     </header>
 
-        <div class="sidebar" id="sidebar">
-            <aside>
-                <!--this is the main aside for whatever content we want like dorpdowns ans search bars-->
-            </aside>
-        </div>
-    
+    <div class="layout">
+    <div class="sidebar" id="sidebar">
+        <aside>
+            <h2>Your stash</h2>
+            <a href="Page_1.html">Legendaries (<span data-total="Legendary">0</span>)</a>
+            <a href="Page_2.html">Uniques (<span data-total="Unique">0</span>)</a>
+            <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
+            <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
+             <p>Your lists are saved in this browser.</p>
+        </aside>
+    </div>
+
+    <main id="content">
+        <h1>Home</h1>
+        <p>Your one-stop stash for Borderlands 3 legendary and unique gear. Browse the item lists, then save favorites to your collection or wishlist.</p>
+            <div class="inventory-grid">
+                <article class="loot-card legendary">
+                    <h3>Legendaries</h3>
+                    <p>Top-tier weapons, shields, mods and more.</p>
+                    <p><span data-total="Legendary">0</span> items</p>
+                    <a class="btn" href="Page_1.html">Browse</a>
+                </article>
+                <article class="loot-card epic">
+                    <h3>Uniques</h3>
+                    <p>Quest rewards and one-of-a-kind gear.</p>
+                    <p><span data-total="Unique">0</span> items</p>
+                    <a class="btn" href="Page_2.html">Browse</a>
+                </article>
+                <article class="loot-card rare">
+                    <h3>Collection</h3>
+                    <p>The gear you already own.</p>
+                    <p><span data-count="collection">0</span> items</p>
+                    <a class="btn" href="Collection.html">Open</a>
+                </article>
+                <article class="loot-card uncommon">
+                    <h3>Wishlist</h3>
+                    <p>The gear you are hunting.</p>
+                    <p><span data-count="wishlist">0</span> items</p>
+                    <a class="btn" href="Wishlist.html">Open</a>
+                </article>
+            </div>
+    </main>
+    </div>
+    <script src="Scripts.js"></script>
 </body>
-<script src="Scripts.js"></script>
 </html>
