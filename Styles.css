@@ -315,4 +315,16 @@ label {
     .inventory-grid {
         grid-template-columns: 1fr;
     }
+    .layout {
+        flex-direction: column;
+    }
+}
+
+.layout {
+    display: flex;
+}
+
+/* red text */
+.loot-card .quote {
+    color: #ff4d4d;
 }

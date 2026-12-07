@@ -3,11 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Legendaries | Loot Locker</title>
     <link rel="stylesheet" href="Styles.css">
 </head>
-<body>
-    
+<body data-page="legendary">
+
+    <header>
+        <img src="Images/claptrap.jpg" alt="Claptrap">
+        <nav aria-label="Main">
+            <h1>Borderlands 3 Loot Collection</h1>
+            <a href="Main.html">Home</a>
+            <a href="Page_1.html" aria-current="page">Legendaries</a>
+            <a href="Page_2.html">Uniques</a>
+            <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
+            <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+    <div class="sidebar" id="sidebar">
+        <aside id="filters">
+            <h2>Filter</h2>
+
+            <label>Name<br>
+                <input id="f-name" type="search" placeholder="Search by name..." autocomplete="off">
+            </label>
+
+            <label>Type<br>
+                <!-- more options are added from the item data by Scripts.js -->
+                <select id="f-type">
+                    <option value="">All types</option>
+                </select>
+            </label>
+
+            <label>Element<br>
+                <select id="f-element">
+                    <option value="">All elements</option>
+                    <option value="Non-Elemental">Non-Elemental</option>
+                    <option value="Fire">Fire</option>
+                    <option value="Cryo">Cryo</option>
+                    <option value="Shock">Shock</option>
+                    <option value="Radiation">Radiation</option>
+                    <option value="Corrosive">Corrosive</option>
+                    <option value="Any">Any (can roll any element)</option>
+                    <option value="__none">None listed</option>
+                </select>
+            </label>
+
+            <label>Manufacturer<br>
+                <!-- more options are added from the item data by Scripts.js -->
+                <select id="f-brand">
+                    <option value="">All manufacturers</option>
+                </select>
+            </label>
+
+            <label>Sort by<br>
+                <select id="f-sort">
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="type">Type</option>
+                    <option value="brand">Manufacturer</option>
+                </select>
+            </label>
+
+            <button type="button" id="reset">Reset filters</button>
+            <p>Items with element "Any" can roll any element, so they will only show up under Any</p>
+        </aside>
+    </div>
+
+    <main id="content">
+        <h1>Legendaries</h1>
+        <p>Every legendary weapon, shield, grenade mod, artifact and class mod. Add items to your collection or wishlist - they stay listed here.</p>
+            <p id="result-count" aria-live="polite"></p>
+            <p id="status" role="status"></p>
+            <div class="inventory-grid" id="grid"></div>
+            <div id="empty" hidden>
+                <p data-empty="no-matches" hidden>No items match those filters.</p>
+            </div>
+    </main>
+    </div>
+
+    <!-- Scripts.js copies this for every item and fills in the data. -->
+    <template id="card-template">
+        <article class="loot-card">
+            <h3 data-field="name"></h3>
+            <p data-field="meta"></p>
+            <p data-field="summary"></p>
+            <p class="quote" data-field="redText"></p>
+            <p data-field="drops"></p>
+            <div>
+                <button type="button" data-action="toggle-collection" data-label-off="+ Collection" data-label-on="&#10003; In Collection"></button>
+                <button type="button" data-action="toggle-wishlist" data-label-off="+ Wishlist" data-label-on="&#10003; On Wishlist"></button>
+            </div>
+        </article>
+    </template>
+    <script src="Scripts.js"></script>
 </body>
-<script src="Scripts.js"></script>
 </html>
