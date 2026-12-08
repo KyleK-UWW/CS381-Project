@@ -202,7 +202,7 @@
     function fillSelect(select, values) {
 
         if (!select) return;
-        
+
         const sorted = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
         for (const value of sorted) {
             const option = document.createElement('option');
@@ -318,7 +318,66 @@
         $('load-error').hidden = false;
     }
 
+    function setupHunterMenu() {
+
+    const button = jQuery('#hunter-button');
+    const menu = jQuery('#hunter-menu');
+
+    if (!button.length || !menu.length) return;
+
+    // Initialize the jQuery UI menu widget
+    menu.menu();
+
+    // Highlight the current Vault Hunter
+    if (PAGE_CHARACTER[PAGE]) {
+        button.addClass('active');
+
+        menu.find('a').filter(function () {
+            return jQuery(this).text().trim() === PAGE_CHARACTER[PAGE];
+        }).attr('aria-current', 'page');
+    }
+
+    // Remove the HTML hidden attribute and hide using jQuery
+    menu.removeAttr('hidden').hide();
+
+    // Open or close the dropdown
+    button.on('click', function () {
+
+        const isOpen = button.attr('aria-expanded') === 'true';
+
+        button.attr('aria-expanded', String(!isOpen));
+
+        menu.stop(true, true).slideToggle(150);
+    });
+
+    // Close when clicking outside the dropdown
+    jQuery(document).on('click', function (event) {
+
+        if (!jQuery(event.target).closest('.hunter-dropdown').length) {
+            menu.stop(true, true).slideUp(150);
+            button.attr('aria-expanded', 'false');
+        }
+    });
+
+    // Close when Escape is pressed
+    jQuery(document).on('keydown', function (event) {
+
+        if (event.key === 'Escape' &&
+            button.attr('aria-expanded') === 'true') {
+            menu.stop(true, true).slideUp(150);
+            button.attr('aria-expanded', 'false');
+            button.trigger('focus');
+        }
+    });
+}
+
     async function init() {
+
+        if (typeof jQuery !== 'undefined' &&
+            typeof jQuery.fn.menu === 'function') {
+            setupHunterMenu();
+        }
+        
         refreshCounts();
         try {
             app.items = await loadItems();

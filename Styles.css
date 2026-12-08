@@ -424,3 +424,75 @@ button[data-action="toggle-wishlist"].on:hover {
     color: #ffcc00;
     text-transform: uppercase;
 }
+
+/* Vault Hunter dropdown */
+.hunter-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+#hunter-button {
+    background-color: transparent;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+#hunter-button:hover,
+#hunter-button[aria-expanded="true"],
+#hunter-button.active {
+    background-color: #333333;
+    color: #ffcc00;
+}
+
+#hunter-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background-color: #292929;
+    border: 2px solid #ffcc00;
+    border-radius: 4px;
+    padding: 5px;
+    margin: 0;
+    z-index: 1000;
+    list-style: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+#hunter-menu a {
+    display: block;
+    color: white;
+    padding: 12px 15px;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+#hunter-menu .ui-state-active,
+#hunter-menu a:hover,
+#hunter-menu a[aria-current="page"] {
+    background-color: #ffcc00;
+    color: #111111;
+    border: none;
+    margin: 0;
+}
+
+/* Character accent colors */
+#hunter-menu a[href="Amara.html"] {
+    border-left: 4px solid #a855f7;
+}
+
+#hunter-menu a[href="FL4K.html"] {
+    border-left: 4px solid #65a30d;
+}
+
+#hunter-menu a[href="Moze.html"] {
+    border-left: 4px solid #ea580c;
+}
+
+#hunter-menu a[href="Zane.html"] {
+    border-left: 4px solid #3b82f6;
+}

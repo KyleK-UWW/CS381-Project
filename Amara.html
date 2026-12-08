@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BL3 Loot Locker - Amara</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="Styles.css">
 </head>
 
@@ -17,6 +18,18 @@
             <a href="Main.html">Home</a>
             <a href="Page_1.html">Legendaries</a>
             <a href="Page_2.html">Uniques</a>
+            <div class="hunter-dropdown">
+                <button type="button" id="hunter-button" aria-expanded="false" aria-controls="hunter-menu">
+                    Vault Hunters &#9662;
+                </button>
+
+                <ul id="hunter-menu" hidden>
+                    <li><a href="Amara.html">Amara</a></li>
+                    <li><a href="FL4K.html">FL4K</a></li>
+                    <li><a href="Moze.html">Moze</a></li>
+                    <li><a href="Zane.html">Zane</a></li>
+                </ul>
+            </div>
             <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
             <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
         </nav>
@@ -91,6 +104,8 @@
             </div>
         </article>
     </template>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
     <script src="Scripts.js"></script>
 </body>
 
