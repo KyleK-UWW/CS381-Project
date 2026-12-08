@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BL3 Loot Locker - Home</title>
+    <title>BL3 Loot Locker - Vault Hunter HQ</title>
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="Styles.css">
 </head>
@@ -72,6 +72,67 @@
             <h1>Vault Hunter Headquarters</h1>
             <p>Your one-stop stash for Borderlands 3 legendary and unique gear. Browse the item lists, then save
                 favorites to your collection or wishlist.</p>
+
+            <section id="collection-dashboard">
+
+                <h2>Collection Overview</h2>
+
+                <div class="dashboard-stats">
+
+                    <div class="stat-card">
+                        <h3>Total Equipment</h3>
+                        <span id="stat-total">0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Collected</h3>
+                        <span id="stat-collected">0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Wishlist</h3>
+                        <span id="stat-wishlist">0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Remaining</h3>
+                        <span id="stat-remaining">0</span>
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+                    <h2>Overall Completion</h2>
+
+                    <div id="progress-overall" class="loot-progress"></div>
+
+                    <p id="progress-overall-text">0%</p>
+                </div>
+
+                <h2>Equipment Collection</h2>
+
+                <div class="progress-card legendary-progress">
+                    <h3>Legendary Equipment</h3>
+
+                    <div id="progress-legendary" class="loot-progress"></div>
+
+                    <p id="progress-legendary-text">0%</p>
+                </div>
+
+                <div class="progress-card unique-progress">
+                    <h3>Unique Equipment</h3>
+
+                    <div id="progress-unique" class="loot-progress"></div>
+
+                    <p id="progress-unique-text">0%</p>
+                </div>
+
+                <h2>Vault Hunter Mastery</h2>
+
+                <div id="hunter-stats"></div>
+
+            </section>
+
             <div class="inventory-grid">
                 <article class="loot-card legendary">
                     <h3>Legendaries</h3>
