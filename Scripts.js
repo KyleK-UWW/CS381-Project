@@ -8,6 +8,7 @@
     const PAGE = document.body.dataset.page;
     const IS_SAVED_PAGE = PAGE === 'collection' || PAGE === 'wishlist';
     const PAGE_CATEGORY = { legendary: 'Legendary', unique: 'Unique' };
+    const PAGE_CHARACTER = { amara: 'Amara', fl4k: 'FL4K', moze: 'Moze', zane: 'Zane' };
     const NO_ELEMENT = '__none';
 
     // Elements that exist on this page (the home page has no grid or filters)
@@ -125,7 +126,14 @@
             // Private mode / storage blocked: lists still work, but only until the tab closes
             if (!storageWarned) {
                 storageWarned = true;
-                msg('Browser storage is unavailable - your lists will not be saved.');
+
+                const warning = $('storage-warning');
+
+                if (warning) {
+                    warning.hidden = false;
+                }
+
+                console.warn('Unable to save list: ', err);
             }
         }
     }
@@ -148,8 +156,15 @@
 
     // items on this page, before filters are applied
     function pageItems() {
-        if (IS_SAVED_PAGE) return [...lists[PAGE]].map((id) => app.byId.get(id)).filter(Boolean);
-        return app.items.filter((item) => item.category === PAGE_CATEGORY[PAGE]);
+        if (IS_SAVED_PAGE) { return [...lists[PAGE]].map((id) => app.byId.get(id)).filter(Boolean); }
+        if (PAGE_CHARACTER[PAGE]) {
+            return app.items.filter(
+                (item) => item.type === 'Class Mod' &&
+                    item.character === PAGE_CHARACTER[PAGE]
+            );
+        }
+        return app.items.filter((item) => item.category === PAGE_CATEGORY[PAGE]
+            && item.type !== 'Class Mod');
     }
 
     function currentFilters() {
@@ -185,6 +200,9 @@
 
     /* filters */
     function fillSelect(select, values) {
+
+        if (!select) return;
+        
         const sorted = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
         for (const value of sorted) {
             const option = document.createElement('option');

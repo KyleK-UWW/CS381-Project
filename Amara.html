@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BL3 Loot Locker - Amara</title>
+    <link rel="stylesheet" href="Styles.css">
+</head>
+
+<body data-page="amara">
+
+    <header>
+        <img src="Images/claptrap.jpg" alt="Claptrap">
+        <nav aria-label="Main">
+            <h1>Claptrap's Loot Locker</h1>
+            <a href="Main.html">Home</a>
+            <a href="Page_1.html">Legendaries</a>
+            <a href="Page_2.html">Uniques</a>
+            <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
+            <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <div class="sidebar" id="sidebar">
+            <aside id="filters">
+                <h2>Filter</h2>
+
+                <label>Name<br>
+                    <input id="f-name" type="search" placeholder="Search by name..." autocomplete="off">
+                </label>
+
+                <label>Sort by<br>
+                    <select id="f-sort">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                    </select>
+                </label>
+
+                <button type="button" id="reset">Reset filters</button>
+        </div>
+
+        <main id="content">
+            <div id="storage-warning" role="alert" hidden>
+                <strong>Warning:</strong>
+                Browser storage is unavailable. Changes to your collection
+                and wishlist may be lost when you refresh or leave this page.
+            </div>
+
+            <div id="load-error" role="alert" hidden>
+                <h2>Unable to Load Loot Database</h2>
+
+                <p>Something went wrong while loading the equipment data.</p>
+
+                <p id="error-detail"></p>
+
+                <p id="file-hint" hidden>
+                    Try running the website using a local web server
+                    instead of opening the HTML file directly.
+                </p>
+
+                <button onclick="location.reload()">Try Again</button>
+            </div>
+
+            <h1>Amara - The Siren</h1>
+            <p>Browse Amara's class mods, track your collection,
+                and save class mods you still need to find.</p>
+            <p id="result-count" aria-live="polite"></p>
+            <p id="status" role="status"></p>
+            <div class="inventory-grid" id="grid"></div>
+            <div id="empty" hidden>
+                <p data-empty="no-matches" hidden>No items match those filters.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts.js copies this for every item and fills in the data. -->
+    <template id="card-template">
+        <article class="loot-card">
+            <h3 data-field="name"></h3>
+            <p data-field="meta"></p>
+            <p data-field="summary"></p>
+            <p class="quote" data-field="redText"></p>
+            <p data-field="drops"></p>
+            <div>
+                <button type="button" data-action="toggle-collection" data-label-off="+ Collection"
+                    data-label-on="&#10003; In Collection"></button>
+                <button type="button" data-action="toggle-wishlist" data-label-off="+ Wishlist"
+                    data-label-on="&#10003; On Wishlist"></button>
+            </div>
+        </article>
+    </template>
+    <script src="Scripts.js"></script>
+</body>
+
+</html>

@@ -380,3 +380,47 @@ nav a:hover {
 nav a {
     transition: background-color 0.2s, color 0.2s;
 }
+
+/* Item already in collection */
+button[data-action="toggle-collection"].on {
+    background-color: #238636;
+    border: 1px solid #4caf50;
+    color: white;
+}
+
+button[data-action="toggle-collection"].on:hover {
+    background-color: #2ea043;
+}
+
+/* Item already on wishlist */
+button[data-action="toggle-wishlist"].on {
+    background-color: #1565c0;
+    border: 1px solid #42a5f5;
+    color: white;
+}
+
+button[data-action="toggle-wishlist"].on:hover {
+    background-color: #1976d2;
+}
+
+/* Smooth button transitions */
+.loot-card button {
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Browser storage warning */
+#storage-warning {
+    background-color: #332800;
+    border: 1px solid #ffcc00;
+    border-left: 5px solid #ffcc00;
+    border-radius: 5px;
+    color: #ffdd66;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif;
+}
+
+#storage-warning strong {
+    color: #ffcc00;
+    text-transform: uppercase;
+}
