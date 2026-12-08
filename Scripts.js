@@ -171,7 +171,7 @@
         const value = (id, fallback = '') => ($(id) ? $(id).value : fallback);
         return {
             q: value('f-name'), type: value('f-type'), element: value('f-element'),
-            brand: value('f-brand'), category: value('f-category'), sort: value('f-sort', 'name-asc'),
+            brand: value('f-brand'), category: value('f-category'), character: value('f-character'), sort: value('f-sort', 'name-asc'),
         };
     }
 
@@ -183,6 +183,7 @@
             if (f.type && item.type !== f.type) return false;
             if (f.brand && item.brand !== f.brand) return false;
             if (f.category && item.category !== f.category) return false;
+            if (f.character && item.character !== f.character) return false;
             if (f.element === NO_ELEMENT) { if (item.elements.length) return false; }
             else if (f.element && !item.elements.includes(f.element)) return false;
             return true;
@@ -215,6 +216,7 @@
         const source = IS_SAVED_PAGE ? app.items : pageItems();
         fillSelect($('f-type'), source.map((i) => i.type));
         fillSelect($('f-brand'), source.map((i) => i.brand));
+        fillSelect($('f-character'), source.map((i) => i.character));
 
         const rerender = debounce(render, 120);
         filterBox.addEventListener('input', (e) => (e.target.type === 'search' ? rerender() : render()));
@@ -377,7 +379,7 @@
             typeof jQuery.fn.menu === 'function') {
             setupHunterMenu();
         }
-        
+
         refreshCounts();
         try {
             app.items = await loadItems();
