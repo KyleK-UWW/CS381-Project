@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>BL3 Loot Locker - Vault Hunter HQ</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="Styles.css">
 </head>
 
@@ -12,30 +14,125 @@
     <header>
         <img src="Images/claptrap.jpg" alt="claptrap">
         <nav>
-            <h1>Borderlands 3 Loot Collection</h1>
+            <h1>Claptrap's Loot Locker</h1>
             <a href="Main.html" aria-current="page">Home</a>
             <a href="Page_1.html">Legendaries</a>
             <a href="Page_2.html">Uniques</a>
+            <div class="hunter-dropdown">
+                <button type="button" id="hunter-button" aria-expanded="false" aria-controls="hunter-menu">
+                    Vault Hunters &#9662;
+                </button>
+
+                <ul id="hunter-menu" hidden>
+                    <li><a href="Amara.html">Amara</a></li>
+                    <li><a href="FL4K.html">FL4K</a></li>
+                    <li><a href="Moze.html">Moze</a></li>
+                    <li><a href="Zane.html">Zane</a></li>
+                </ul>
+            </div>
             <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
             <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
         </nav>
     </header>
 
     <div class="layout">
-    <div class="sidebar" id="sidebar">
-        <aside>
-            <h2>Your stash</h2>
-            <a href="Page_1.html">Legendaries (<span data-total="Legendary">0</span>)</a>
-            <a href="Page_2.html">Uniques (<span data-total="Unique">0</span>)</a>
-            <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
-            <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
-             <p>Your lists are saved in this browser.</p>
-        </aside>
-    </div>
+        <div class="sidebar" id="sidebar">
+            <aside>
+                <h2>Your stash</h2>
+                <a href="Page_1.html">Legendaries (<span data-total="Legendary">0</span>)</a>
+                <a href="Page_2.html">Uniques (<span data-total="Unique">0</span>)</a>
+                <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
+                <a href="Wishlist.html">Wishlist (<span data-count="wishlist">0</span>)</a>
+                <p>Your lists are saved in this browser.</p>
+            </aside>
+        </div>
 
-    <main id="content">
-        <h1>Home</h1>
-        <p>Your one-stop stash for Borderlands 3 legendary and unique gear. Browse the item lists, then save favorites to your collection or wishlist.</p>
+        <main id="content">
+            <div id="storage-warning" role="alert" hidden>
+                <strong>Warning:</strong>
+                Browser storage is unavailable. Changes to your collection
+                and wishlist may be lost when you refresh or leave this page.
+            </div>
+
+            <div id="load-error" role="alert" hidden>
+                <h2>Unable to Load Loot Database</h2>
+
+                <p>Something went wrong while loading the equipment data.</p>
+
+                <p id="error-detail"></p>
+
+                <p id="file-hint" hidden>
+                    Try running the website using a local web server
+                    instead of opening the HTML file directly.
+                </p>
+
+                <button onclick="location.reload()">Try Again</button>
+            </div>
+
+            <h1>Vault Hunter Headquarters</h1>
+            <p>Your one-stop stash for Borderlands 3 legendary and unique gear. Browse the item lists, then save
+                favorites to your collection or wishlist.</p>
+
+            <section id="collection-dashboard">
+
+                <h2>Collection Overview</h2>
+
+                <div class="dashboard-stats">
+
+                    <div class="stat-card">
+                        <h3>Total Equipment</h3>
+                        <span id="stat-total">0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Collected</h3>
+                        <span id="stat-collected">0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Wishlist</h3>
+                        <span id="stat-wishlist">0</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Remaining</h3>
+                        <span id="stat-remaining">0</span>
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+                    <h2>Overall Completion</h2>
+
+                    <div id="progress-overall" class="loot-progress"></div>
+
+                    <p id="progress-overall-text">0%</p>
+                </div>
+
+                <h2>Equipment Collection</h2>
+
+                <div class="progress-card legendary-progress">
+                    <h3>Legendary Equipment</h3>
+
+                    <div id="progress-legendary" class="loot-progress"></div>
+
+                    <p id="progress-legendary-text">0%</p>
+                </div>
+
+                <div class="progress-card unique-progress">
+                    <h3>Unique Equipment</h3>
+
+                    <div id="progress-unique" class="loot-progress"></div>
+
+                    <p id="progress-unique-text">0%</p>
+                </div>
+
+                <h2>Vault Hunter Mastery</h2>
+
+                <div id="hunter-stats"></div>
+
+            </section>
+
             <div class="inventory-grid">
                 <article class="loot-card legendary">
                     <h3>Legendaries</h3>
@@ -62,8 +159,11 @@
                     <a class="btn" href="Wishlist.html">Open</a>
                 </article>
             </div>
-    </main>
+        </main>
     </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
     <script src="Scripts.js"></script>
 </body>
+
 </html>

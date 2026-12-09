@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Wishlist | Loot Locker</title>
+    <title>BL3 Loot Locker - Wishlist</title>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
     <link rel="stylesheet" href="Styles.css">
 </head>
 
@@ -16,81 +18,121 @@
             <a href="Main.html">Home</a>
             <a href="Page_1.html">Legendaries</a>
             <a href="Page_2.html">Uniques</a>
+            <div class="hunter-dropdown">
+                <button type="button" id="hunter-button" aria-expanded="false" aria-controls="hunter-menu">
+                    Vault Hunters &#9662;
+                </button>
+
+                <ul id="hunter-menu" hidden>
+                    <li><a href="Amara.html">Amara</a></li>
+                    <li><a href="FL4K.html">FL4K</a></li>
+                    <li><a href="Moze.html">Moze</a></li>
+                    <li><a href="Zane.html">Zane</a></li>
+                </ul>
+            </div>
             <a href="Collection.html">Collection (<span data-count="collection">0</span>)</a>
             <a href="Wishlist.html" aria-current="page">Wishlist (<span data-count="wishlist">0</span>)</a>
         </nav>
     </header>
 
     <div class="layout">
-    <div class="sidebar" id="sidebar">
-        <aside id="filters">
-            <h2>Filter</h2>
+        <div class="sidebar" id="sidebar">
+            <aside id="filters">
+                <h2>Filter</h2>
 
-            <label>Name<br>
-                <input id="f-name" type="search" placeholder="Search by name..." autocomplete="off">
-            </label>
+                <label>Name<br>
+                    <input id="f-name" type="search" placeholder="Search by name..." autocomplete="off">
+                </label>
 
-            <label>Type<br>
-                <!-- more options are added from the item data by Scripts.js -->
-                <select id="f-type">
-                    <option value="">All types</option>
-                </select>
-            </label>
+                <label>Type<br>
+                    <!-- more options are added from the item data by Scripts.js -->
+                    <select id="f-type">
+                        <option value="">All types</option>
+                    </select>
+                </label>
 
-            <label>Element<br>
-                <select id="f-element">
-                    <option value="">All elements</option>
-                    <option value="Non-Elemental">Non-Elemental</option>
-                    <option value="Fire">Fire</option>
-                    <option value="Cryo">Cryo</option>
-                    <option value="Shock">Shock</option>
-                    <option value="Radiation">Radiation</option>
-                    <option value="Corrosive">Corrosive</option>
-                    <option value="Any">Any (can roll any element)</option>
-                    <option value="__none">None listed</option>
-                </select>
-            </label>
+                <label>Element<br>
+                    <select id="f-element">
+                        <option value="">All elements</option>
+                        <option value="Non-Elemental">Non-Elemental</option>
+                        <option value="Fire">Fire</option>
+                        <option value="Cryo">Cryo</option>
+                        <option value="Shock">Shock</option>
+                        <option value="Radiation">Radiation</option>
+                        <option value="Corrosive">Corrosive</option>
+                        <option value="Any">Any (can roll any element)</option>
+                        <option value="__none">None listed</option>
+                    </select>
+                </label>
 
-            <label>Manufacturer<br>
-                <!-- more options are added from the item data by Scripts.js -->
-                <select id="f-brand">
-                    <option value="">All manufacturers</option>
-                </select>
-            </label>
+                <label>Manufacturer<br>
+                    <!-- more options are added from the item data by Scripts.js -->
+                    <select id="f-brand">
+                        <option value="">All manufacturers</option>
+                    </select>
+                </label>
 
-            <label>Rarity<br>
-                <select id="f-category">
-                    <option value="">Legendary &amp; Unique</option>
-                    <option value="Legendary">Legendary</option>
-                    <option value="Unique">Unique</option>
-                </select>
-            </label>
+                <label>Vault Hunter<br>
+                    <select id="f-character">
+                        <option value="">All Characters</option>
+                    </select>
+                </label>
 
-            <label>Sort by<br>
-                <select id="f-sort">
-                    <option value="name-asc">Name (A-Z)</option>
-                    <option value="name-desc">Name (Z-A)</option>
-                    <option value="type">Type</option>
-                    <option value="brand">Manufacturer</option>
-                </select>
-            </label>
+                <label>Rarity<br>
+                    <select id="f-category">
+                        <option value="">Legendary &amp; Unique</option>
+                        <option value="Legendary">Legendary</option>
+                        <option value="Unique">Unique</option>
+                    </select>
+                </label>
 
-            <button type="button" id="reset">Reset filters</button>
-            <p>Items with element "Any" can roll any element, so they only show up under Any.</p>
-        </aside>
-    </div>
+                <label>Sort by<br>
+                    <select id="f-sort">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="type">Type</option>
+                        <option value="brand">Manufacturer</option>
+                    </select>
+                </label>
 
-    <main id="content">
-        <h1>My Wishlist</h1>
-        <p>Everything you are hunting for. Stored in the browser, so it will be here next time.</p>
+                <button type="button" id="reset">Reset filters</button>
+                <p>Items with element "Any" can roll any element, so they only show up under Any.</p>
+            </aside>
+        </div>
+
+        <main id="content">
+            <div id="storage-warning" role="alert" hidden>
+                <strong>Warning:</strong>
+                Browser storage is unavailable. Changes to your collection
+                and wishlist may be lost when you refresh or leave this page.
+            </div>
+
+            <div id="load-error" role="alert" hidden>
+                <h2>Unable to Load Loot Database</h2>
+
+                <p>Something went wrong while loading the equipment data.</p>
+
+                <p id="error-detail"></p>
+
+                <p id="file-hint" hidden>
+                    Try running the website using a local web server
+                    instead of opening the HTML file directly.
+                </p>
+
+                <button onclick="location.reload()">Try Again</button>
+            </div>
+
+            <h1>My Wishlist</h1>
+            <p>Everything you are hunting for. Stored in the browser, so it will be here next time.</p>
             <p id="result-count" aria-live="polite"></p>
             <p id="status" role="status"></p>
             <div class="inventory-grid" id="grid"></div>
             <div id="empty" hidden>
-            <p data-empty="no-saved" hidden>Your wishlist is empty. Browse the <a href="Page_1.html">Legendaries</a> or <a href="Page_2.html">Uniques</a> and add some items.</p>
+                <p data-empty="no-saved" hidden>Your wishlist is empty. Browse the <a href="Page_1.html">Legendaries</a>
+                    or <a href="Page_2.html">Uniques</a> and add some items.</p>
                 <p data-empty="no-matches" hidden>No items match those filters.</p>
             </div>
-    </main>
+        </main>
     </div>
 
     <!-- Scripts.js copies this for every item and fills in the data. -->
@@ -107,7 +149,9 @@
             </div>
         </article>
     </template>
-
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
     <script src="Scripts.js"></script>
 </body>
+
 </html>

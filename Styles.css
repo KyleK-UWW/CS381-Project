@@ -1,5 +1,3 @@
-
-
 /* COLOR VARIABLES */
 :root {
     --background: #17191e;
@@ -28,7 +26,6 @@ body {
 }
 
 /*nav*/
-
 header {
     width: 100%;
     min-height: 180px;
@@ -38,9 +35,9 @@ header {
 
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 25px;
 
-    padding: 10px 25px;
+    padding: 20px 25px;
     position: relative;
     z-index: 10;
 }
@@ -57,32 +54,49 @@ header img {
 /* Navigation area */
 nav {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     flex: 1;
-    gap: 20px;
+    gap: 10px;
     min-width: 0;
 }
 
+/* Application title */
 nav h1 {
-    margin: 0;
+    flex-basis: 100%;
+    margin: 0 0 5px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid var(--yellow);
+
     color: var(--yellow);
-    font-size: 32px;
+    font-size: clamp(32px, 4.5vw, 76px);
+    line-height: 1.1;
     text-transform: uppercase;
-    text-shadow: 3px 3px 0 #000;
+    text-shadow: 4px 4px 0 #000;
 }
 
+/* Navigation links */
 nav a {
     color: white;
     text-decoration: none;
     text-transform: uppercase;
-    padding: 10px 15px;
-    transition: 0.2s;
+    font-size: 20px;
+    padding: 12px 18px;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 nav a:hover {
-    background: var(--yellow);
-    color: black;
+    color: var(--yellow);
+    background-color: #444444;
+}
+
+/* Active navigation link */
+nav a[aria-current="page"] {
+    color: var(--yellow);
+    background-color: #333333;
+    border-bottom: 3px solid var(--yellow);
 }
 
 /*sidebar*/
@@ -283,22 +297,6 @@ label {
 
 
 @media (max-width: 768px) {
-    header {
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 15px;
-    }
-
-     header img {
-        width: 180px;
-        height: 110px;
-    }
-
-    nav {
-        flex: 1 1 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
 
     .sidebar {
         width: 100%;
@@ -315,6 +313,7 @@ label {
     .inventory-grid {
         grid-template-columns: 1fr;
     }
+
     .layout {
         flex-direction: column;
     }
@@ -327,4 +326,354 @@ label {
 /* red text */
 .loot-card .quote {
     color: #ff4d4d;
+}
+
+/* Database loading error */
+#load-error {
+    background-color: #261919;
+    border: 2px solid #ff4444;
+    border-left: 6px solid #ff4444;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+#load-error h2 {
+    color: #ff4444;
+    margin-top: 0;
+}
+
+#error-detail {
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    color: #ffaaaa;
+}
+
+#load-error button {
+    background-color: #ffcc00;
+    color: #111111;
+    padding: 10px 20px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#load-error button:hover {
+    background-color: #ffe066;
+}
+
+/* Item already in collection */
+button[data-action="toggle-collection"].on {
+    background-color: #238636;
+    border: 1px solid #4caf50;
+    color: white;
+}
+
+button[data-action="toggle-collection"].on:hover {
+    background-color: #2ea043;
+}
+
+/* Item already on wishlist */
+button[data-action="toggle-wishlist"].on {
+    background-color: #1565c0;
+    border: 1px solid #42a5f5;
+    color: white;
+}
+
+button[data-action="toggle-wishlist"].on:hover {
+    background-color: #1976d2;
+}
+
+/* Smooth button transitions */
+.loot-card button {
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* Browser storage warning */
+#storage-warning {
+    background-color: #332800;
+    border: 1px solid #ffcc00;
+    border-left: 5px solid #ffcc00;
+    border-radius: 5px;
+    color: #ffdd66;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-family: Arial, sans-serif;
+}
+
+#storage-warning strong {
+    color: #ffcc00;
+    text-transform: uppercase;
+}
+
+/* Vault Hunter dropdown */
+.hunter-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+#hunter-button {
+    background-color: transparent;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+#hunter-button:hover,
+#hunter-button[aria-expanded="true"],
+#hunter-button.active {
+    background-color: #333333;
+    color: var(--yellow);
+    box-shadow: none;
+    transform: none;
+}
+
+#hunter-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background-color: #292929;
+    border: 2px solid #ffcc00;
+    border-radius: 4px;
+    padding: 5px;
+    margin: 0;
+    z-index: 1000;
+    list-style: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+#hunter-menu a {
+    display: block;
+    color: white;
+    padding: 12px 15px;
+    text-decoration: none;
+    background-color: transparent;
+}
+
+#hunter-menu .ui-state-active,
+#hunter-menu a:hover,
+#hunter-menu a[aria-current="page"] {
+    background-color: #ffcc00;
+    color: #111111;
+    border: none;
+    margin: 0;
+}
+
+/* Character accent colors */
+#hunter-menu a[href="Amara.html"] {
+    border-left: 4px solid #a855f7;
+}
+
+#hunter-menu a[href="FL4K.html"] {
+    border-left: 4px solid #65a30d;
+}
+
+#hunter-menu a[href="Moze.html"] {
+    border-left: 4px solid #ea580c;
+}
+
+#hunter-menu a[href="Zane.html"] {
+    border-left: 4px solid #3b82f6;
+}
+
+/* Collection Dashboard */
+
+#collection-dashboard {
+    margin: 20px 0 30px;
+}
+
+#collection-dashboard h2 {
+    color: #ffcc00;
+    margin: 25px 0 15px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background-color: #292929;
+    border: 1px solid #555;
+    border-top: 4px solid #ffcc00;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #cccccc;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.stat-card span {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+#stat-collected {
+    color: #4caf50;
+}
+
+#stat-wishlist {
+    color: #42a5f5;
+}
+
+#stat-remaining {
+    color: #ff9800;
+}
+
+
+/* Completion progress cards */
+
+.progress-card {
+    background-color: #292929;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.progress-card h2,
+.progress-card h3 {
+    margin-top: 0;
+    color: #ffcc00;
+}
+
+.progress-card p {
+    font-family: Arial, sans-serif;
+    color: #cccccc;
+    margin-bottom: 0;
+}
+
+
+/* jQuery UI progress bar overrides */
+
+.loot-progress.ui-progressbar {
+    height: 18px;
+    background: #444444;
+    border: none;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.loot-progress .ui-progressbar-value {
+    background: #ffcc00;
+    border: none;
+    margin: 0;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.legendary-progress .ui-progressbar-value {
+    background: #ff9800;
+}
+
+.unique-progress .ui-progressbar-value {
+    background: #a855f7;
+}
+
+
+/* Vault Hunter statistics */
+
+#hunter-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.hunter-stat {
+    background-color: #292929;
+    border: 1px solid #555;
+    border-top: 4px solid var(--hunter-color);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.hunter-stat h3 {
+    color: var(--hunter-color);
+    margin-top: 0;
+}
+
+.hunter-stat p {
+    color: #cccccc;
+    font-family: Arial, sans-serif;
+}
+
+.hunter-stat .ui-progressbar-value {
+    background: var(--hunter-color);
+}
+
+.hunter-stat a {
+    display: inline-block;
+    background-color: #ffcc00;
+    color: #111111;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.hunter-stat a:hover {
+    background-color: #ffe066;
+}
+
+.hunter-stat.amara {
+    --hunter-color: #a855f7;
+}
+
+.hunter-stat.fl4k {
+    --hunter-color: #65a30d;
+}
+
+.hunter-stat.moze {
+    --hunter-color: #ea580c;
+}
+
+.hunter-stat.zane {
+    --hunter-color: #3b82f6;
+}
+
+/* Responsive header */
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    header img {
+        width: 200px;
+        height: 120px;
+        object-position: center;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+    }
+
+    nav h1 {
+        text-align: center;
+        font-size: clamp(28px, 6vw, 48px);
+    }
+
+    nav > a,
+    #hunter-button {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
 }

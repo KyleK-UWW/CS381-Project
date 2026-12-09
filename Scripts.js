@@ -8,6 +8,7 @@
     const PAGE = document.body.dataset.page;
     const IS_SAVED_PAGE = PAGE === 'collection' || PAGE === 'wishlist';
     const PAGE_CATEGORY = { legendary: 'Legendary', unique: 'Unique' };
+    const PAGE_CHARACTER = { amara: 'Amara', fl4k: 'FL4K', moze: 'Moze', zane: 'Zane' };
     const NO_ELEMENT = '__none';
 
     // Elements that exist on this page (the home page has no grid or filters)
@@ -89,6 +90,7 @@
                 name: r.name,
                 brand: r.brand,
                 type: r.type,
+                character: r.character,
                 elements: r.elements ? r.elements.split('|') : [],
                 worldDrop: r.world_drop === 'Yes',
                 dropRate: r.drop_rate,
@@ -124,7 +126,14 @@
             // Private mode / storage blocked: lists still work, but only until the tab closes
             if (!storageWarned) {
                 storageWarned = true;
-                msg('Browser storage is unavailable - your lists will not be saved.');
+
+                const warning = $('storage-warning');
+
+                if (warning) {
+                    warning.hidden = false;
+                }
+
+                console.warn('Unable to save list: ', err);
             }
         }
     }
@@ -135,6 +144,113 @@
     /* app state */
     const app = { items: [], byId: new Map() };
 
+    function getCompletion(items) {
+
+        const total = items.length;
+        const collected = items.filter(
+            (item) => lists.collection.has(item.id)
+        ).length;
+        const remaining = total - collected;
+        const percentage = total === 0
+            ? 0
+            : (collected / total) * 100;
+        return {
+            total, collected, remaining, percentage
+        };
+    }
+
+    function updateProgressBar(id, stats) {
+
+        const bar = $(id);
+        const text = $(id + '-text');
+
+        if (!bar || !text) return;
+
+        if (typeof jQuery !== 'undefined' && typeof jQuery.fn.progressbar === 'function') {
+            jQuery(bar).progressbar({
+                value: stats.percentage
+            });
+        }
+
+        text.textContent =
+            `${stats.collected} of ${stats.total} collected ` +
+            `(${stats.percentage.toFixed(1)}%)`;
+    }
+
+    function renderHunterStats() {
+
+        const container = $('hunter-stats');
+
+        if (!container) return;
+
+        container.replaceChildren();
+
+        for (const [page, character] of Object.entries(PAGE_CHARACTER)) {
+
+            const items = app.items.filter(
+                (item) => item.type === 'Class Mod' &&
+                    item.character === character
+            );
+
+            const stats = getCompletion(items);
+            const card = document.createElement('article');
+
+            card.classList.add('hunter-stat', page);
+
+            const heading = document.createElement('h3');
+            heading.textContent = character;
+
+            const progress = document.createElement('div');
+            progress.id = `progress-${page}`;
+            progress.classList.add('loot-progress');
+
+            const text = document.createElement('p');
+            text.id = `progress-${page}-text`;
+
+            const link = document.createElement('a');
+            link.href = `${character}.html`;
+            link.textContent = 'View Class Mods';
+
+            card.append(heading, progress, text, link);
+
+            container.append(card);
+            updateProgressBar(progress.id, stats);
+        }
+    }
+
+    function updateDashboard() {
+        // Only run on the homepage
+        if (!$('collection-dashboard')) return;
+
+        const overall = getCompletion(app.items);
+        const legendary = getCompletion(
+            app.items.filter(
+                (item) => item.category === 'Legendary'
+            )
+        );
+
+        const unique = getCompletion(
+            app.items.filter(
+                (item) => item.category === 'Unique'
+            )
+        );
+
+        const wishlistCount = app.items.filter(
+            (item) => lists.wishlist.has(item.id)
+        ).length;
+
+        $('stat-total').textContent = overall.total;
+        $('stat-collected').textContent = overall.collected;
+        $('stat-wishlist').textContent = wishlistCount;
+        $('stat-remaining').textContent = overall.remaining;
+
+        updateProgressBar('progress-overall', overall);
+        updateProgressBar('progress-legendary', legendary);
+        updateProgressBar('progress-unique', unique);
+
+        renderHunterStats();
+    }
+
     // Fill every number on the page: data-count="collection|wishlist", data-total="Legendary|Unique"
     function refreshCounts() {
         document.querySelectorAll('[data-count]').forEach((node) => {
@@ -143,19 +259,28 @@
         document.querySelectorAll('[data-total]').forEach((node) => {
             node.textContent = app.items.filter((i) => i.category === node.dataset.total).length;
         });
+
+        updateDashboard();
     }
 
     // items on this page, before filters are applied
     function pageItems() {
-        if (IS_SAVED_PAGE) return [...lists[PAGE]].map((id) => app.byId.get(id)).filter(Boolean);
-        return app.items.filter((item) => item.category === PAGE_CATEGORY[PAGE]);
+        if (IS_SAVED_PAGE) { return [...lists[PAGE]].map((id) => app.byId.get(id)).filter(Boolean); }
+        if (PAGE_CHARACTER[PAGE]) {
+            return app.items.filter(
+                (item) => item.type === 'Class Mod' &&
+                    item.character === PAGE_CHARACTER[PAGE]
+            );
+        }
+        return app.items.filter((item) => item.category === PAGE_CATEGORY[PAGE]
+            && item.type !== 'Class Mod');
     }
 
     function currentFilters() {
         const value = (id, fallback = '') => ($(id) ? $(id).value : fallback);
         return {
             q: value('f-name'), type: value('f-type'), element: value('f-element'),
-            brand: value('f-brand'), category: value('f-category'), sort: value('f-sort', 'name-asc'),
+            brand: value('f-brand'), category: value('f-category'), character: value('f-character'), sort: value('f-sort', 'name-asc'),
         };
     }
 
@@ -167,6 +292,7 @@
             if (f.type && item.type !== f.type) return false;
             if (f.brand && item.brand !== f.brand) return false;
             if (f.category && item.category !== f.category) return false;
+            if (f.character && item.character !== f.character) return false;
             if (f.element === NO_ELEMENT) { if (item.elements.length) return false; }
             else if (f.element && !item.elements.includes(f.element)) return false;
             return true;
@@ -184,6 +310,9 @@
 
     /* filters */
     function fillSelect(select, values) {
+
+        if (!select) return;
+
         const sorted = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
         for (const value of sorted) {
             const option = document.createElement('option');
@@ -196,6 +325,7 @@
         const source = IS_SAVED_PAGE ? app.items : pageItems();
         fillSelect($('f-type'), source.map((i) => i.type));
         fillSelect($('f-brand'), source.map((i) => i.brand));
+        fillSelect($('f-character'), source.map((i) => i.character));
 
         const rerender = debounce(render, 120);
         filterBox.addEventListener('input', (e) => (e.target.type === 'search' ? rerender() : render()));
@@ -299,7 +429,61 @@
         $('load-error').hidden = false;
     }
 
+    function setupHunterMenu() {
+
+        const button = jQuery('#hunter-button');
+        const menu = jQuery('#hunter-menu');
+
+        if (!button.length || !menu.length) return;
+
+        // Initialize the jQuery UI menu widget
+        menu.menu();
+        // Highlight the current Vault Hunter
+        if (PAGE_CHARACTER[PAGE]) {
+            button.addClass('active');
+
+            menu.find('a').filter(function () {
+                return jQuery(this).text().trim() === PAGE_CHARACTER[PAGE];
+            }).attr('aria-current', 'page');
+        }
+        // Remove the HTML hidden attribute and hide using jQuery
+        menu.removeAttr('hidden').hide();
+
+        // Open or close the dropdown
+        button.on('click', function () {
+            const isOpen = button.attr('aria-expanded') === 'true';
+            button.attr('aria-expanded', String(!isOpen));
+            menu.stop(true, true).slideToggle(150);
+        });
+
+        // Close when clicking outside the dropdown
+        jQuery(document).on('click', function (event) {
+
+            if (!jQuery(event.target).closest('.hunter-dropdown').length) {
+                menu.stop(true, true).slideUp(150);
+                button.attr('aria-expanded', 'false');
+            }
+        });
+
+        // Close when Escape is pressed
+        jQuery(document).on('keydown', function (event) {
+
+            if (event.key === 'Escape' &&
+                button.attr('aria-expanded') === 'true') {
+                menu.stop(true, true).slideUp(150);
+                button.attr('aria-expanded', 'false');
+                button.trigger('focus');
+            }
+        });
+    }
+
     async function init() {
+
+        if (typeof jQuery !== 'undefined' &&
+            typeof jQuery.fn.menu === 'function') {
+            setupHunterMenu();
+        }
+
         refreshCounts();
         try {
             app.items = await loadItems();
